@@ -31,8 +31,8 @@ content,VARCHAR2(1000),,글 내용
 writer,VARCHAR2(50),NOT NULL,작성자명
 regdate,DATE,DEFAULT SYSDATE,등록 일시
 
-SQLDROP TABLE jdbcBoard;
-CREATE TABLE jdbcBoard( 
+SQLDROP TABLE jpaBoard;
+CREATE TABLE jpaBoard( 
     no NUMBER, 
     title VARCHAR2(100) NOT NULL, 
     content VARCHAR2(1000), 
@@ -42,20 +42,20 @@ CREATE TABLE jdbcBoard(
 );
 
 -- 시퀀스 생성 (1부터 시작)
-DROP SEQUENCE jdbcBoard_seq;
-CREATE SEQUENCE jdbcBoard_seq START WITH 1 INCREMENT BY 1; 
+DROP SEQUENCE jpaBoard_seq;
+CREATE SEQUENCE jpaBoard_seq START WITH 1 INCREMENT BY 1; 
 
 🔍 3. 주요 SQL 활용 예시
 데이터 관리 (CRUD)
- 데이터 입력: INSERT INTO jdbcBoard VALUES(jdbcBoard_seq.nextval, '제목', '내용', '작성자', sysdate);
- 전체 목록 조회: SELECT * FROM jdbcBoard ORDER BY no DESC;
- 게시글 수정: UPDATE jdbcBoard SET title='수정제목', content='수정내용' WHERE no=5;
- 게시글 삭제: DELETE FROM jdbcBoard WHERE no=8;
+ 데이터 입력: INSERT INTO jpaBoard VALUES(jdbcBoard_seq.nextval, '제목', '내용', '작성자', sysdate);
+ 전체 목록 조회: SELECT * FROM jpaBoard ORDER BY no DESC;
+ 게시글 수정: UPDATE jpaBoard SET title='수정제목', content='수정내용' WHERE no=5;
+ 게시글 삭제: DELETE FROM jpaBoard WHERE no=8;
  검색 기능SQL-- 제목에 'b'가 포함된 게시글 검색
-   SELECT * FROM jdbcBoard WHERE no > 0 AND title LIKE '%b%';
+   SELECT * FROM jpaBoard WHERE no > 0 AND title LIKE '%b%';
 
 -- 작성자에 'c'가 포함된 게시글 검색
-SELECT * FROM jdbcBoard WHERE no > 0 AND writer LIKE '%c%';
+SELECT * FROM jpaBoard WHERE no > 0 AND writer LIKE '%c%';
 ⚠️ 주의사항실습 중 데이터가 잘못되었다면 ROLLBACK;
 명령어로 되돌릴 수 있습니다.
 데이터 확정을 위해서는 COMMIT;
